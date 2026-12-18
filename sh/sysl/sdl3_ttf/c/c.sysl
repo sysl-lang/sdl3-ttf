@@ -72,7 +72,7 @@ extern "TTF_WasInit" was_init() -> i32
 
 // ## Opening a font
 
-extern "TTF_OpenFont" open_font(file: *u8, ptsize: f32) -> *Font
+extern "TTF_OpenFont" open_font(file: *const u8, ptsize: f32) -> *Font
 extern "TTF_CloseFont" close_font(font: *Font)
 extern "TTF_SetFontSize" set_font_size(font: *Font, ptsize: f32) -> bool
 extern "TTF_GetFontSize" get_font_size(font: *Font) -> f32
@@ -80,34 +80,34 @@ extern "TTF_GetFontSize" get_font_size(font: *Font) -> f32
 // ## Settings
 
 extern "TTF_SetFontStyle" set_font_style(font: *Font, style: u32)
-extern "TTF_GetFontStyle" get_font_style(font: *Font) -> u32
+extern "TTF_GetFontStyle" get_font_style(font: *const Font) -> u32
 extern "TTF_SetFontOutline" set_font_outline(font: *Font, outline: i32) -> bool
-extern "TTF_GetFontOutline" get_font_outline(font: *Font) -> i32
+extern "TTF_GetFontOutline" get_font_outline(font: *const Font) -> i32
 extern "TTF_SetFontHinting" set_font_hinting(font: *Font, hinting: i32)
-extern "TTF_GetFontHinting" get_font_hinting(font: *Font) -> i32
+extern "TTF_GetFontHinting" get_font_hinting(font: *const Font) -> i32
 extern "TTF_SetFontKerning" set_font_kerning(font: *Font, enabled: bool)
-extern "TTF_GetFontKerning" get_font_kerning(font: *Font) -> bool
+extern "TTF_GetFontKerning" get_font_kerning(font: *const Font) -> bool
 extern "TTF_SetFontWrapAlignment" set_font_wrap_alignment(font: *Font, align: i32)
-extern "TTF_GetFontWrapAlignment" get_font_wrap_alignment(font: *Font) -> i32
+extern "TTF_GetFontWrapAlignment" get_font_wrap_alignment(font: *const Font) -> i32
 
 // ## Metrics
 
-extern "TTF_GetFontHeight" get_font_height(font: *Font) -> i32
-extern "TTF_GetFontAscent" get_font_ascent(font: *Font) -> i32
-extern "TTF_GetFontDescent" get_font_descent(font: *Font) -> i32
-extern "TTF_GetFontLineSkip" get_font_line_skip(font: *Font) -> i32
-extern "TTF_GetFontWeight" get_font_weight(font: *Font) -> i32
-extern "TTF_GetFontFamilyName" get_font_family_name(font: *Font) -> *u8
-extern "TTF_GetFontStyleName" get_font_style_name(font: *Font) -> *u8
+extern "TTF_GetFontHeight" get_font_height(font: *const Font) -> i32
+extern "TTF_GetFontAscent" get_font_ascent(font: *const Font) -> i32
+extern "TTF_GetFontDescent" get_font_descent(font: *const Font) -> i32
+extern "TTF_GetFontLineSkip" get_font_line_skip(font: *const Font) -> i32
+extern "TTF_GetFontWeight" get_font_weight(font: *const Font) -> i32
+extern "TTF_GetFontFamilyName" get_font_family_name(font: *const Font) -> *u8
+extern "TTF_GetFontStyleName" get_font_style_name(font: *const Font) -> *u8
 extern "TTF_FontHasGlyph" font_has_glyph(font: *Font, ch: u32) -> bool
 
 // ## Measuring
 
-extern "TTF_GetStringSize" get_string_size(font: *Font, text: *u8, len: usize, w: *i32,
+extern "TTF_GetStringSize" get_string_size(font: *Font, text: *const u8, len: usize, w: *i32,
                                            h: *i32) -> bool
-extern "TTF_GetStringSizeWrapped" get_string_size_wrapped(font: *Font, text: *u8, len: usize,
+extern "TTF_GetStringSizeWrapped" get_string_size_wrapped(font: *Font, text: *const u8, len: usize,
                                                           wrap: i32, w: *i32, h: *i32) -> bool
-extern "TTF_MeasureString" measure_string(font: *Font, text: *u8, len: usize, max_width: i32,
+extern "TTF_MeasureString" measure_string(font: *Font, text: *const u8, len: usize, max_width: i32,
                                           measured_width: *i32, measured_length: *usize) -> bool
 
 // ## Rendering
@@ -118,18 +118,18 @@ extern "TTF_MeasureString" measure_string(font: *Font, text: *u8, len: usize, ma
 // register — true on SysV-AMD64 and AArch64, and a bet everywhere else. Nothing of the sort is
 // needed here, and `tests.sysl` proves it by reading a rendered pixel back.
 
-extern "TTF_RenderText_Solid" render_solid(font: *Font, text: *u8, len: usize, fg: Color) -> *Surface
-extern "TTF_RenderText_Shaded" render_shaded(font: *Font, text: *u8, len: usize, fg: Color,
+extern "TTF_RenderText_Solid" render_solid(font: *Font, text: *const u8, len: usize, fg: Color) -> *Surface
+extern "TTF_RenderText_Shaded" render_shaded(font: *Font, text: *const u8, len: usize, fg: Color,
                                              bg: Color) -> *Surface
-extern "TTF_RenderText_Blended" render_blended(font: *Font, text: *u8, len: usize,
+extern "TTF_RenderText_Blended" render_blended(font: *Font, text: *const u8, len: usize,
                                                fg: Color) -> *Surface
-extern "TTF_RenderText_LCD" render_lcd(font: *Font, text: *u8, len: usize, fg: Color,
+extern "TTF_RenderText_LCD" render_lcd(font: *Font, text: *const u8, len: usize, fg: Color,
                                        bg: Color) -> *Surface
 
-extern "TTF_RenderText_Solid_Wrapped" render_solid_wrapped(font: *Font, text: *u8, len: usize,
+extern "TTF_RenderText_Solid_Wrapped" render_solid_wrapped(font: *Font, text: *const u8, len: usize,
                                                            fg: Color, wrap: i32) -> *Surface
-extern "TTF_RenderText_Shaded_Wrapped" render_shaded_wrapped(font: *Font, text: *u8, len: usize,
+extern "TTF_RenderText_Shaded_Wrapped" render_shaded_wrapped(font: *Font, text: *const u8, len: usize,
                                                              fg: Color, bg: Color,
                                                              wrap: i32) -> *Surface
-extern "TTF_RenderText_Blended_Wrapped" render_blended_wrapped(font: *Font, text: *u8, len: usize,
+extern "TTF_RenderText_Blended_Wrapped" render_blended_wrapped(font: *Font, text: *const u8, len: usize,
                                                                fg: Color, wrap: i32) -> *Surface

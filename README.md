@@ -7,8 +7,8 @@ texture.
 
 ```
 dependencies {
-  sdl3     { git = "github.com/sysl-lang/sdl3",     version = "0.3.25" }
-  sdl3-ttf { git = "github.com/sysl-lang/sdl3-ttf", version = "0.3.4" }
+  sdl3     { git = "github.com/sysl-lang/sdl3",     version = "0.3.30" }
+  sdl3-ttf { git = "github.com/sysl-lang/sdl3-ttf", version = "0.3.6" }
 }
 ```
 

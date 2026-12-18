@@ -1,7 +1,7 @@
 // SDL_ttf 3 — text rendered from a font file, for sysl.
 //
 //     dependencies {
-//       sdl3-ttf { git = "github.com/sysl-lang/sdl3-ttf", version = "0.3.5" }
+//       sdl3-ttf { git = "github.com/sysl-lang/sdl3-ttf", version = "0.3.6" }
 //     }
 //
 // **SDL3 and SDL3_ttf both have to be installed** — `brew install sdl3_ttf` pulls both — and a
@@ -16,17 +16,16 @@
 
 package {
   name    = "sdl3-ttf"
-  version = "0.3.5"
+  version = "0.3.6"
 
-  // The oldest compiler this builds with: sdl3, which this reaches, is written against 0.10.0's
-  // read-only views.
-  sysl = "0.10.0"
+  // The oldest compiler this builds with: the const-qualified pointer types the externs use.
+  sysl = "0.21.2"
 }
 
 // The core binding, for `Color`, `Surface`, `Renderer` and `Texture`. It is fetched by the
 // coordinate below, so nothing has to be checked out beside this repository.
 dependencies {
-  sdl3 { git = "github.com/sysl-lang/sdl3", version = "0.3.27" }
+  sdl3 { git = "github.com/sysl-lang/sdl3", version = "0.3.30" }
 }
 
 requires {
